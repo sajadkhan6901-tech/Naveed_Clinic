@@ -8,7 +8,7 @@ A React + TypeScript + Vite clinic-management starter with Supabase integration,
 
 ## Run locally
 1. Open this folder in VS Code and run `npm install`.
-2. Copy `.env.example` to `.env`, then add your Supabase Project URL and publishable/anon key.
+2. Copy `.env.example` to `.env`. It is prefilled with this clinic's Supabase Project URL and publishable/anon key; replace them if you are connecting a different project.
 3. For a fresh project, run migrations `001_initial_schema.sql` through `008_secure_owner_bootstrap.sql` in order. If earlier migrations already succeeded, run only the pending files; do not rerun migrations that already succeeded.
 4. In Supabase **Authentication → URL Configuration**, set the Site URL to your website origin and add both that origin and `http://localhost:5173/appointment` to the redirect allow list.
 5. Enable email sign-ups and keep **Confirm email** on under **Authentication → Providers → Email**. Email confirmation is required to safely activate the clinic owner account; appointment notifications are separate and use Resend.
