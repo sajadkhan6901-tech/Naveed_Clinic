@@ -6,6 +6,15 @@ import {isSupabaseConfigured,supabase} from '../lib/supabase'
 import ClinicBrand from '../components/ClinicBrand'
 import {functionErrorMessage} from '../lib/functionErrors'
 
+function signInErrorMessage(message: string){
+ const normalized=message.toLowerCase()
+ if(normalized.includes('invalid login credentials'))return 'The email or password is incorrect. Check both fields and try again.'
+ if(normalized.includes('email not confirmed'))return 'Your email is not confirmed yet. Open the confirmation email or contact the clinic administrator.'
+ if(normalized.includes('too many requests'))return 'Too many sign-in attempts. Wait a moment and try again.'
+ if(normalized.includes('network')||normalized.includes('fetch'))return 'Could not reach the clinic server. Check your internet connection and try again.'
+ return message
+}
+
 export default function Login(){
  const [email,setEmail]=useState('')
  const [password,setPassword]=useState('')
@@ -37,7 +46,7 @@ export default function Login(){
   try{
    const {data,error:signInError}=await supabase.auth.signInWithPassword({email,password})
    if(signInError){
-    setError(signInError.message)
+    setError(signInErrorMessage(signInError.message))
     return
    }
    const {data:roleData,error:roleError}=await supabase.from('user_roles').select('role').eq('user_id',data.user.id).maybeSingle()
